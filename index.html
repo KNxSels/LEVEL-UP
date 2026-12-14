@@ -1,9 +1,21 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KNxSels | LEVEL UP</title>
+    <title>KNxSels | LEVEL UP — Lives, Games e Comunidade</title>
+    <meta name="description" content="KNxSels: criador de conteúdo de games. Lives de Albion Online, The Isle, Minecraft, Roblox e muito mais. Jogue sem limites!">
+    <meta name="theme-color" content="#121212">
+
+    <!-- 📊 COMPARTILHAMENTO DO LINK (Open Graph) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="KNxSels | LEVEL UP">
+    <meta property="og:description" content="Games, gameplay e momentos épicos. Albion Online, The Isle, Minecraft, Roblox e uma comunidade gamer.">
+    <meta property="og:url" content="https://knxsels.github.io/teste-gaming-2/">
+
+    <!-- 🎮 FAVICON embutido (não gera erro 404) -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%AE%3C/text%3E%3C/svg%3E">
+
     <style>
         * {
             margin: 0;
@@ -11,17 +23,22 @@
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             background-color: #121212;
             color: #ffffff;
             font-family: 'Segoe UI', Arial, sans-serif;
             overflow-x: hidden;
+            line-height: 1.6;
         }
 
         /* ⬛ FUNDO PRETO CARBONO COM TEXTURA */
         .fundo {
             background-color: #121212;
-            background-image: 
+            background-image:
                 radial-gradient(circle at top center, rgba(45, 0, 75, 0.25), transparent 60%),
                 linear-gradient(rgba(30, 30, 30, 0.3) 1px, transparent 1px),
                 linear-gradient(90deg, rgba(30, 30, 30, 0.3) 1px, transparent 1px);
@@ -40,6 +57,7 @@
             background: linear-gradient(90deg, rgba(199, 107, 255, 0.12), transparent);
             border-right: 1px solid rgba(199, 107, 255, 0.15);
             pointer-events: none;
+            z-index: 0;
         }
 
         .raiz-direita {
@@ -51,6 +69,52 @@
             background: linear-gradient(-90deg, rgba(199, 107, 255, 0.12), transparent);
             border-left: 1px solid rgba(199, 107, 255, 0.15);
             pointer-events: none;
+            z-index: 0;
+        }
+
+        /* 🧭 BARRA DE NAVEGAÇÃO */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 14px 28px;
+            background: rgba(18, 18, 18, 0.75);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(199, 107, 255, 0.12);
+        }
+
+        nav .marca {
+            color: #c76bff;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-decoration: none;
+            font-size: 18px;
+            text-shadow: 0 0 12px rgba(199, 107, 255, 0.5);
+            white-space: nowrap;
+        }
+
+        nav .links {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        nav .links a {
+            color: #d8b8ff;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.25s ease;
+            white-space: nowrap;
+        }
+
+        nav .links a:hover {
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(199, 107, 255, 0.6);
         }
 
         .container {
@@ -61,9 +125,38 @@
             z-index: 1;
         }
 
+        /* 🎬 CABEÇALHO / HERO */
         header {
             text-align: center;
-            padding: 70px 0 90px;
+            padding: 70px 0 80px;
+        }
+
+        .badge-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 18px;
+            border-radius: 50px;
+            border: 1px solid rgba(199, 107, 255, 0.35);
+            background: rgba(199, 107, 255, 0.08);
+            color: #e0ccff;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        .ponto {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #3dff9e;
+            box-shadow: 0 0 10px #3dff9e;
+            animation: pulso 1.8s infinite;
+        }
+
+        @keyframes pulso {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1); }
         }
 
         .logo {
@@ -87,7 +180,7 @@
         .intro {
             color: #d8b8ff;
             font-size: 20px;
-            margin-bottom: 50px;
+            margin-bottom: 45px;
             max-width: 800px;
             margin-left: auto;
             margin-right: auto;
@@ -122,13 +215,73 @@
             transform: translateY(-3px);
         }
 
+        .botao-secundario {
+            border-color: rgba(255, 255, 255, 0.35);
+            box-shadow: none;
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .botao-secundario:hover {
+            background: rgba(255, 255, 255, 0.09);
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.12);
+        }
+
         h2 {
             text-align: center;
             color: #c76bff;
             text-shadow: 0 0 15px rgba(199, 107, 255, 0.3);
-            margin: 100px 0 40px;
+            margin: 90px 0 40px;
             font-size: 34px;
             letter-spacing: 3px;
+        }
+
+        /* 🃏 CARDS DOS JOGOS */
+        .grade-jogos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+            gap: 22px;
+        }
+
+        .card-jogo {
+            background: rgba(25, 10, 40, 0.4);
+            border: 1px solid rgba(199, 107, 255, 0.18);
+            border-radius: 16px;
+            padding: 30px 24px;
+            transition: all 0.3s ease;
+        }
+
+        .card-jogo:hover {
+            transform: translateY(-6px);
+            border-color: rgba(199, 107, 255, 0.45);
+            box-shadow: 0 12px 35px rgba(199, 107, 255, 0.15);
+        }
+
+        .card-jogo .emoji {
+            font-size: 44px;
+            display: block;
+            margin-bottom: 14px;
+        }
+
+        .card-jogo h3 {
+            color: #ffffff;
+            font-size: 20px;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .card-jogo p {
+            color: #d8b8ff;
+            font-size: 15px;
+        }
+
+        .card-jogo .tag {
+            display: inline-block;
+            margin-top: 16px;
+            font-size: 12px;
+            color: #c76bff;
+            border: 1px solid rgba(199, 107, 255, 0.3);
+            padding: 4px 13px;
+            border-radius: 50px;
         }
 
         /* ✅ SEÇÃO SOBRE MIM CLICÁVEL */
@@ -155,6 +308,7 @@
             justify-content: center;
             align-items: center;
             gap: 12px;
+            font-family: inherit;
         }
 
         .botao-sobre:hover {
@@ -163,6 +317,7 @@
 
         .seta {
             transition: transform 0.4s ease;
+            font-size: 18px;
         }
 
         .seta.rotacionada {
@@ -197,9 +352,51 @@
             border-bottom: 1px solid rgba(199, 107, 255, 0.15);
         }
 
-        /* DISCORD */
+        .convite-final {
+            margin-top: 35px;
+            text-align: center;
+            color: #ffffff;
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-shadow: 0 0 18px rgba(199, 107, 255, 0.5);
+        }
+
+        /* 📺 PLAYER DA TWITCH */
+        .player-wrapper {
+            background: rgba(25, 10, 40, 0.4);
+            border: 1px solid rgba(199, 107, 255, 0.18);
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .player-frame {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .player-frame iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .aviso-player {
+            text-align: center;
+            color: #d8b8ff;
+            font-size: 15px;
+            margin-top: 16px;
+        }
+
+        /* 💬 DISCORD */
         #discord {
-            margin-top: 100px;
+            margin-top: 90px;
         }
 
         .discord {
@@ -212,7 +409,7 @@
         }
 
         .discord h3 {
-            color: #5865f2;
+            color: #8b97ff;
             font-size: 26px;
             margin-bottom: 15px;
         }
@@ -231,6 +428,14 @@
             text-shadow: 0 0 15px rgba(88, 101, 242, 0.35);
         }
 
+        .acoes-discord {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-top: 18px;
+        }
+
         .copiar {
             padding: 14px 35px;
             background: linear-gradient(135deg, #5865f2, #4854e0);
@@ -242,6 +447,7 @@
             font-weight: 600;
             transition: all 0.3s ease;
             box-shadow: 0 4px 15px rgba(88, 101, 242, 0.25);
+            font-family: inherit;
         }
 
         .copiar:hover {
@@ -249,89 +455,452 @@
             box-shadow: 0 6px 25px rgba(88, 101, 242, 0.35);
         }
 
-        footer {
-            text-align: center;
-            padding: 60px 0 40px;
-            color: #665577;
-            font-size: 15px;
-            margin-top: 80px;
+        .copiar.copiado {
+            background: linear-gradient(135deg, #3dbb7e, #2f9c66);
         }
 
+        .botao-discord {
+            padding: 14px 35px;
+            border: 2px solid #5865f2;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 17px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .botao-discord:hover {
+            background: rgba(88, 101, 242, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* 🔗 REDES SOCIAIS */
+        .grade-redes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .rede {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 22px 24px;
+            background: rgba(25, 10, 40, 0.4);
+            border: 1px solid rgba(199, 107, 255, 0.18);
+            border-radius: 16px;
+            text-decoration: none;
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        .rede:hover {
+            transform: translateY(-4px);
+            border-color: rgba(199, 107, 255, 0.5);
+            box-shadow: 0 10px 30px rgba(199, 107, 255, 0.15);
+        }
+
+        .rede .icone {
+            font-size: 32px;
+        }
+
+        .rede .nome {
+            font-weight: 700;
+            font-size: 17px;
+            display: block;
+        }
+
+        .rede .usuario {
+            font-size: 14px;
+            color: #d8b8ff;
+        }
+
+        /* 🗓️ HORÁRIOS DAS LIVES */
+        .grade-horarios {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        .dia {
+            background: rgba(25, 10, 40, 0.4);
+            border: 1px solid rgba(199, 107, 255, 0.18);
+            border-radius: 14px;
+            padding: 22px;
+            text-align: center;
+        }
+
+        .dia .data {
+            color: #c76bff;
+            font-weight: 700;
+            font-size: 17px;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .dia .hora {
+            color: #ffffff;
+            font-size: 16px;
+        }
+
+        .dia .status {
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 12px;
+            color: #3dff9e;
+            border: 1px solid rgba(61, 255, 158, 0.35);
+            padding: 3px 12px;
+            border-radius: 50px;
+        }
+
+        /* 🌙 RODAPÉ */
+        footer {
+            text-align: center;
+            padding: 60px 25px 40px;
+            color: #8a7699;
+            font-size: 15px;
+            margin-top: 80px;
+            border-top: 1px solid rgba(199, 107, 255, 0.1);
+        }
+
+        footer .marca-rodape {
+            color: #c76bff;
+            font-weight: 800;
+            letter-spacing: 2px;
+            font-size: 18px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            margin-bottom: 8px;
+        }
+
+        /* ✨ ANIMAÇÃO DE ENTRADA */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visivel {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .reveal { opacity: 1; transform: none; transition: none; }
+            .ponto { animation: none; }
+        }
+
+        /* 📱 RESPONSIVIDADE */
         @media (max-width: 768px) {
             .raiz-esquerda, .raiz-direita { display: none; }
-            .logo { font-size: 48px; }
+            nav { padding: 12px 16px; }
+            nav .links { gap: 14px; }
+            nav .links a { font-size: 13px; }
+            .logo { font-size: 48px; letter-spacing: 2px; }
             .slogan { font-size: 24px; }
             .intro { font-size: 17px; }
-            h2 { font-size: 26px; margin-top: 70px; }
+            h2 { font-size: 26px; margin-top: 60px; }
             .conteudo-sobre { padding: 0 20px; }
             .conteudo-sobre.aberto { padding: 0 20px 25px; }
-            .botao-sobre { font-size: 19px; padding: 25px 15px; }
+            .botao-sobre { font-size: 18px; padding: 25px 15px; text-align: center; }
+            .botao { padding: 15px 30px; font-size: 16px; }
+            .nick { font-size: 28px; }
         }
     </style>
 </head>
 <body>
     <div class="fundo">
         <!-- 🌿 RAÍZES DECORATIVAS -->
-        <div class="raiz-esquerda"></div>
-        <div class="raiz-direita"></div>
+        <div class="raiz-esquerda" aria-hidden="true"></div>
+        <div class="raiz-direita" aria-hidden="true"></div>
 
-        <div class="container">
-            <!-- CABEÇALHO -->
+        <!-- 🧭 NAVEGAÇÃO -->
+        <nav>
+            <a class="marca" href="#top">KNxSels</a>
+            <div class="links">
+                <a href="#jogos">Jogos</a>
+                <a href="#sobre">Sobre mim</a>
+                <a href="#live">Live</a>
+                <a href="#discord">Discord</a>
+                <a href="#redes">Redes</a>
+                <a href="#horarios">Agenda</a>
+            </div>
+        </nav>
+
+        <main class="container" id="top">
+            <!-- 🎬 CABEÇALHO -->
             <header>
+                <span class="badge-status"><span class="ponto" aria-hidden="true"></span> Lives de games • Albion • The Isle • Minecraft • Roblox</span>
                 <h1 class="logo">KNxSels</h1>
                 <p class="slogan">PLAY WITHOUT LIMITS</p>
                 <p class="intro">Bem-vindo ao universo KNxSels. Games, gameplay e momentos épicos. Entre, acompanhe as novidades e faça parte dessa jornada.</p>
                 <div class="botoes-principais">
-                    <a href="https://twitch.tv/knxsels" target="_blank" class="botao">📺 Assistir na Twitch</a>
-                    <a href="#discord" class="botao">💬 Conhecer o Discord</a>
+                    <!-- ✅ LINK REAL DA TWITCH (já funciona) -->
+                    <a href="https://www.twitch.tv/knxsels" target="_blank" rel="noopener" class="botao">📺 Assistir na Twitch</a>
+                    <!-- ⚠️ TROQUE "SEU_CONVITE_DO_DISCORD" pelo link real do seu servidor Discord (ex.: https://discord.gg/abc123) -->
+                    <a href="https://discord.gg/SEU_CONVITE_DO_DISCORD" target="_blank" rel="noopener" class="botao botao-secundario">💬 Conhecer o Discord</a>
                 </div>
             </header>
 
-            <!-- SOBRE MIM -->
-            <h2>🎮 SOBRE MIM</h2>
-            <div class="sobre-mim-container">
-                <button class="botao-sobre" onclick="abrirSobre()">
-                    <span>🎮 CLIQUE AQUI PARA CONHECER O KNxSELS</span>
-                    <span class="seta" id="setaSobre">▼</span>
-                </button>
-                <div class="conteudo-sobre" id="conteudoSobre">
-                    <p>Seja muito bem-vindo ao meu espaço!</p>
-                    <p>Eu sou o KNxSels. Sou um criador de conteúdo apaixonado pelo universo dos games. Meu objetivo é transformar cada gameplay em uma experiência divertida.</p>
-                    <p>Aqui, os jogos são muito mais do que apenas entretenimento. São aventuras, desafios, descobertas e momentos inesquecíveis.</p>
-                    <p>Gosto de explorar diferentes mundos e estilos de jogo. Cada jogo tem sua própria história. Cada live traz uma experiência diferente. E cada pessoa que acompanha faz parte dessa jornada.</p>
-                    <p>Meu conteúdo é voltado para quem gosta de games. Seja você um jogador casual ou alguém que passa horas jogando. Aqui, sempre existe espaço para uma nova aventura.</p>
-                    <p>Gosto de compartilhar minhas partidas ao vivo, mostrar minhas conquistas, enfrentar desafios, aprender coisas novas e, principalmente, me divertir durante o caminho.</p>
+            <!-- 🃏 JOGOS EM DESTAQUE -->
+            <section id="jogos" class="reveal">
+                <h2>🎮 JOGOS EM DESTAQUE</h2>
+                <div class="grade-jogos">
+                    <article class="card-jogo">
+                        <span class="emoji" aria-hidden="true">⚔️</span>
+                        <h3>Albion Online</h3>
+                        <p>MMORPG de mundo aberto: exploração, batalhas, recursos e progressão do seu próprio estilo de jogo.</p>
+                        <span class="tag">Presente nas lives</span>
+                    </article>
+                    <article class="card-jogo">
+                        <span class="emoji" aria-hidden="true">🦖</span>
+                        <h3>The Isle</h3>
+                        <p>Sobrevivência em um mundo dominado por dinossauros. Estratégia, natureza e escolhas que mudam a partida.</p>
+                        <span class="tag">Presente nas lives</span>
+                    </article>
+                    <article class="card-jogo">
+                        <span class="emoji" aria-hidden="true">⛏️</span>
+                        <h3>Minecraft</h3>
+                        <p>Construção, sobrevivência, mods e mundos praticamente infinitos. Cada mundo conta uma história diferente.</p>
+                        <span class="tag">Presente nas lives</span>
+                    </article>
+                    <article class="card-jogo">
+                        <span class="emoji" aria-hidden="true">🏙️</span>
+                        <h3>Roblox</h3>
+                        <p>Milhares de experiências: aventura, sobrevivência, simuladores e partidas competitivas. Toda live pode ser nova.</p>
+                        <span class="tag">Presente nas lives</span>
+                    </article>
+                </div>
+            </section>
 
-                    <p class="jogo">⚔️ ALBION ONLINE</p>
-                    <p>Um dos jogos que fazem parte das minhas lives é Albion Online. Um MMORPG com um mundo aberto cheio de possibilidades. Em Albion, cada jogador pode construir seu próprio caminho.</p>
-                    <p>O jogo oferece exploração, combate e progressão. Existem diferentes regiões para conhecer, equipamentos para conquistar, recursos para coletar e muitas atividades para realizar.</p>
-                    <p>Uma das características mais interessantes é a liberdade. Cada jogador pode desenvolver seu próprio estilo. É possível explorar o mundo, participar de batalhas, evoluir equipamentos e descobrir novas estratégias.</p>
-                    <p>Durante as lives, cada aventura pode ser diferente. Uma jornada pode começar com uma simples exploração e terminar em uma grande batalha. Albion oferece muitas possibilidades — sempre existe algo novo para aprender.</p>
+            <!-- 🎮 SOBRE MIM (ACORDEÃO) -->
+            <section id="sobre" class="reveal">
+                <h2>🎮 SOBRE MIM</h2>
+                <div class="sobre-mim-container">
+                    <button class="botao-sobre" id="botaoSobre" onclick="abrirSobre()" aria-expanded="false" aria-controls="conteudoSobre">
+                        <span>🎮 CLIQUE AQUI PARA CONHECER O KNxSELS</span>
+                        <span class="seta" id="setaSobre" aria-hidden="true">▼</span>
+                    </button>
+                    <div class="conteudo-sobre" id="conteudoSobre">
+                        <p>Seja muito bem-vindo ao meu espaço! Eu sou o KNxSels. Sou um criador de conteúdo apaixonado pelo universo dos games. Meu objetivo é transformar cada gameplay em uma experiência divertida.</p>
+                        <p>Aqui, os jogos são muito mais do que apenas entretenimento: são aventuras, desafios, descobertas e momentos inesquecíveis. Gosto de explorar diferentes mundos e estilos de jogo. Cada jogo tem sua própria história, cada live traz uma experiência diferente e cada pessoa que acompanha faz parte dessa jornada.</p>
+                        <p>Meu conteúdo é voltado para quem gosta de games — seja você um jogador casual ou alguém que passa horas jogando. Aqui sempre existe espaço para uma nova aventura. Não importa qual seja o jogo do momento: o importante é aproveitar a experiência.</p>
+                        <p>Gosto de compartilhar minhas partidas ao vivo, mostrar minhas conquistas, enfrentar desafios, aprender coisas novas e, principalmente, me divertir durante o caminho. Meu canal tem uma proposta simples: jogar, explorar e criar momentos com a comunidade. Cada transmissão pode trazer uma surpresa — às vezes uma aventura tranquila, outras vezes uma partida cheia de desafios.</p>
+                        <p>Também gosto de descobrir jogos diferentes, testar possibilidades, conhecer novas mecânicas e experimentar diferentes estilos de gameplay. Essa é a essência do KNxSels.</p>
 
-                    <p class="jogo">🦖 THE ISLE</p>
-                    <p>Outro jogo presente nas minhas transmissões é The Isle. Um jogo de sobrevivência em um mundo dominado por dinossauros. Nele, a natureza é parte fundamental da experiência.</p>
-                    <p>Cada ambiente possui seus próprios desafios. A sobrevivência exige atenção. Explorar pode ser uma aventura. Encontrar outros dinossauros pode mudar completamente uma partida.</p>
-                    <p>Cada espécie possui características diferentes e cada escolha pode influenciar a jornada. Gosto da proposta de sobrevivência do jogo, da exploração de ambientes, da experiência de viver como um dinossauro e dos desafios que aparecem pelo caminho.</p>
-                    <p>The Isle oferece uma experiência diferente. É um jogo para quem gosta de natureza e sobrevivência — e sempre pode render uma boa história durante a live!</p>
+                        <p class="jogo">⚔️ ALBION ONLINE</p>
+                        <p>Um dos jogos que fazem parte das minhas lives é Albion Online. Um MMORPG com um mundo aberto cheio de possibilidades. Em Albion, cada jogador pode construir seu próprio caminho.</p>
+                        <p>O jogo oferece exploração, combate e progressão. Existem diferentes regiões para conhecer, equipamentos para conquistar, recursos para coletar e muitas atividades para realizar.</p>
+                        <p>Uma das características mais interessantes é a liberdade. Cada jogador pode desenvolver seu próprio estilo: é possível explorar o mundo, participar de batalhas, evoluir equipamentos e descobrir novas estratégias.</p>
+                        <p>Durante as lives, cada aventura pode ser diferente. Uma jornada pode começar com uma simples exploração e terminar em uma grande batalha. Albion oferece muitas possibilidades — sempre existe algo novo para aprender, e é isso que torna o jogo tão interessante.</p>
 
-                    <p class="jogo">⛏️ MINECRAFT</p>
-                    <p>Minecraft também faz parte do conteúdo do KNxSels. Um dos jogos mais conhecidos do mundo. Um universo praticamente infinito de possibilidades.</p>
-                    <p>Nele, posso construir praticamente qualquer coisa. Explorar cavernas, descobrir estruturas, enfrentar criaturas, coletar recursos e desenvolver grandes projetos.</p>
-                    <p>Minecraft permite jogar de muitas maneiras: sobrevivência, construção, com mods... Os mods podem adicionar novas funcionalidades, criaturas, equipamentos e diferentes formas de jogar.</p>
-                    <p>Cada mundo pode contar uma história diferente. Uma simples exploração pode levar a uma grande descoberta. E uma pequena construção pode virar um projeto enorme.</p>
-                    <p>Minecraft é liberdade para criar. É criatividade, é exploração, é sobrevivência, é diversão — e sempre existe algo novo para fazer.</p>
+                        <p class="jogo">🦖 THE ISLE</p>
+                        <p>Outro jogo presente nas minhas transmissões é The Isle. Um jogo de sobrevivência em um mundo dominado por dinossauros. Nele, a natureza é parte fundamental da experiência.</p>
+                        <p>Cada ambiente possui seus próprios desafios. A sobrevivência exige atenção. Explorar pode ser uma aventura. Encontrar outros dinossauros pode mudar completamente uma partida.</p>
+                        <p>Cada espécie possui características diferentes e cada escolha pode influenciar a jornada. Gosto da proposta de sobrevivência do jogo, da exploração de ambientes, da experiência de viver como um dinossauro e dos desafios que aparecem pelo caminho.</p>
+                        <p>As partidas podem trazer momentos inesperados: às vezes a aventura é tranquila, em outras é necessário ter bastante estratégia. The Isle oferece uma experiência diferente — é um jogo para quem gosta de natureza e sobrevivência, e sempre pode render uma boa história durante a live.</p>
 
-                    <p class="jogo">🏙️ ROBLOX</p>
-                    <p>Roblox também está presente nas minhas lives. Uma plataforma com milhares de experiências diferentes. Aventuras, sobrevivência, simuladores, exploração, combate... sempre existe algo diferente para experimentar!</p>
-                    <p>Posso conhecer novos mapas, testar diferentes experiências, participar de desafios e descobrir jogos que ainda não conhecia. Algumas partidas são competitivas, outras são simplesmente para se divertir.</p>
-                    <p>Também existem jogos que exigem estratégia, trabalho em equipe e muita criatividade. O Roblox permite experiências muito variadas — por isso, cada live pode ser diferente. Nunca sabemos exatamente qual será a próxima aventura!</p>
+                        <p class="jogo">⛏️ MINECRAFT</p>
+                        <p>Minecraft também faz parte do conteúdo do KNxSels. Um dos jogos mais conhecidos do mundo, um universo praticamente infinito de possibilidades. Nele, posso construir praticamente qualquer coisa: explorar cavernas, descobrir estruturas, enfrentar criaturas, coletar recursos e desenvolver grandes projetos.</p>
+                        <p>Minecraft permite jogar de muitas maneiras. Algumas aventuras são focadas em sobrevivência, outras em construção, e também existem desafios e experiências com modificações. Os mods podem adicionar novas funcionalidades, novas criaturas, novos equipamentos e diferentes formas de jogar.</p>
+                        <p>Gosto de explorar essas possibilidades, criar construções, melhorar meu mundo e descobrir novidades. Cada mundo pode contar uma história diferente: uma simples exploração pode levar a uma grande descoberta, e uma pequena construção pode virar um projeto enorme.</p>
+                        <p>Minecraft é liberdade para criar: é criatividade, é exploração, é sobrevivência, é diversão — e sempre existe algo novo para fazer.</p>
 
-                    <p class="jogo">🔥 MINHAS LIVES E A COMUNIDADE</p>
-                    <p>As lives são uma parte muito importante do meu conteúdo. É nelas que posso compartilhar minhas partidas em tempo real. Cada transmissão é uma nova oportunidade de jogar, conversar, explorar e compartilhar bons momentos.</p>
-                    <p>Quero construir uma comunidade que goste de games. Um espaço onde todos possam acompanhar as aventuras, trocar ideias sobre jogos, conversar sobre atualizações e conhecer outros jogadores.</p>
-                    <p>A participação da comunidade torna tudo mais interessante. Cada pessoa que acompanha faz parte dessa caminhada. O objetivo é criar um ambiente divertido e respeitoso. Não importa se você conhece muito ou pouco sobre games — o importante é gostar de jogar!</p>
+                        <p class="jogo">🏙️ ROBLOX</p>
+                        <p>Roblox também está presente nas minhas lives. Uma plataforma com milhares de experiências diferentes. Cada jogo oferece uma proposta própria: existem aventuras, jogos de sobrevivência, simuladores, experiências de exploração, jogos de combate e muitos outros estilos.</p>
+                        <p>Uma das coisas mais interessantes do Roblox é sua variedade. Sempre existe algo diferente para experimentar. Posso conhecer novos mapas, testar diferentes experiências, participar de desafios e descobrir jogos que ainda não conhecia.</p>
+                        <p>Algumas partidas são competitivas, outras são simplesmente para se divertir. Também existem jogos que exigem estratégia, trabalho em equipe e muita criatividade. Por isso, cada live pode ser diferente — nunca sabemos exatamente qual será a próxima aventura, e essa variedade faz parte da diversão.</p>
 
-                    <p class="jogo">💜 O UNIVERSO KNXSELS</p>
-                    <p>KNxSels representa minha identidade no mundo dos games. Uma marca construída em torno da diversão e da criatividade. Minha identidade visual tem uma pegada gamer, com destaque para o roxo — um estilo moderno, escuro e tecnológico.</p>
-                    <p>Quero continuar evoluindo, melhorando minhas transmissões, conhecendo novos jogos, criando novos projetos e desenvolvendo minha presença na internet.</p>
-                    <p>Obrigado por conhecer um pouco mais sobre mim. Obrigado por acompanhar o conteúdo.
+                        <p class="jogo">🎮 OUTROS JOGOS E AVENTURAS</p>
+                        <p>Além desses jogos, também gosto de experimentar outras opções. O universo gamer é muito grande, e existem muitos títulos interessantes para conhecer. Cada jogo oferece uma experiência diferente: alguns são focados em sobrevivência, outros em exploração, aventura, construção, estratégia ou experiências multiplayer.</p>
+                        <p>Também gosto de conhecer jogos que estão em alta, testar novidades, descobrir mecânicas diferentes e encontrar novas formas de me divertir. Não quero ficar preso a apenas um estilo: quero explorar diferentes universos, conhecer novos desafios e compartilhar essas experiências.</p>
+                        <p>Cada jogo tem algo especial, e cada transmissão pode apresentar uma nova descoberta. O conteúdo está sempre aberto a novidades — afinal, existem muitos mundos para explorar, muitos desafios para enfrentar, muitas histórias para construir e muitas partidas pela frente.</p>
+
+                        <p class="jogo">🔥 MINHAS LIVES E A COMUNIDADE</p>
+                        <p>As lives são uma parte muito importante do meu conteúdo. É nelas que posso compartilhar minhas partidas em tempo real. Cada transmissão é uma nova oportunidade de jogar, conversar, explorar e compartilhar bons momentos.</p>
+                        <p>Quero construir uma comunidade que goste de games: um espaço onde todos possam acompanhar as aventuras, trocar ideias sobre jogos, conversar sobre atualizações, compartilhar experiências e conhecer outros jogadores.</p>
+                        <p>A participação da comunidade torna tudo mais interessante. Cada pessoa que acompanha faz parte dessa caminhada — seja assistindo por alguns minutos, acompanhando uma transmissão inteira ou participando das conversas. O objetivo é criar um ambiente divertido e respeitoso. Não importa se você conhece muito ou pouco sobre games: o importante é gostar de jogar. Aqui sempre existe uma nova aventura esperando, e quem sabe você não participa dela? Vamos construir essa comunidade juntos.</p>
+
+                        <p class="jogo">💜 O UNIVERSO KNXSELS</p>
+                        <p>KNxSels representa minha identidade no mundo dos games. Uma marca construída em torno da diversão e da criatividade. Minha identidade visual tem uma pegada gamer, com destaque para o roxo — um estilo moderno, escuro e tecnológico, com personalidade que representa meu conteúdo.</p>
+                        <p>Quero continuar evoluindo: melhorando minhas transmissões, conhecendo novos jogos, criando novos projetos e desenvolvendo minha presença na internet. Cada passo faz parte dessa evolução, cada live representa mais uma experiência, cada jogo abre uma nova possibilidade e cada pessoa que acompanha faz parte dessa história.</p>
+                        <p>Obrigado por conhecer um pouco mais sobre mim e por acompanhar o conteúdo. Prepare-se para novas aventuras, novos mundos, novos desafios e novas gameplays. Essa é a jornada do KNxSels.</p>
+
+                        <p class="convite-final">JOGUE SEM LIMITES! 🎮</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 📺 LIVE NA TWITCH -->
+            <section id="live" class="reveal">
+                <h2>📺 ASSISTIR AO VIVO</h2>
+                <div class="player-wrapper">
+                    <div class="player-frame">
+                        <!-- Player embutido da Twitch. O parent precisa ser o domínio onde o site está publicado. -->
+                        <iframe
+                            src="https://player.twitch.tv/?channel=knxsels&parent=knxsels.github.io&muted=true"
+                            title="Player da Twitch — KNxSels"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="aviso-player">Se não estiver ao vivo, o player mostra os destaques recentes do canal. Você também pode abrir direto na Twitch.</p>
+                    <p style="text-align:center; margin-top:18px;">
+                        <a href="https://www.twitch.tv/knxsels" target="_blank" rel="noopener" class="botao">Ir para a Twitch ↗</a>
+                    </p>
+                </div>
+            </section>
+
+            <!-- 💬 DISCORD -->
+            <section id="discord" class="reveal">
+                <div class="discord">
+                    <h3>💬 FAÇA PARTE DO DISCORD</h3>
+                    <p>Converse sobre games, fique por dentro das lives e conheça outros jogadores da comunidade.</p>
+                    <div class="nick" id="nickDiscord">KNxSels</div>
+                    <div class="acoes-discord">
+                        <button class="copiar" id="botaoCopiar" onclick="copiarNick()">📋 Copiar meu nick</button>
+                        <!-- ⚠️ TROQUE "SEU_CONVITE_DO_DISCORD" pelo convite real do servidor -->
+                        <a href="https://discord.gg/SEU_CONVITE_DO_DISCORD" target="_blank" rel="noopener" class="botao-discord">🚀 Entrar no servidor</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 🔗 REDES SOCIAIS -->
+            <section id="redes" class="reveal">
+                <h2>🔗 CONECTE-SE COMIGO</h2>
+                <div class="grade-redes">
+                    <a class="rede" href="https://www.twitch.tv/knxsels" target="_blank" rel="noopener" aria-label="Twitch do KNxSels">
+                        <span class="icone" aria-hidden="true">📺</span>
+                        <span>
+                            <span class="nome">TWITCH</span>
+                            <span class="usuario">twitch.tv/knxsels — lives e gameplay</span>
+                        </span>
+                    </a>
+
+                    <!-- ⚠️ O YouTube ainda está em modo de busca. Quando tiver o canal, troque o href abaixo pelo endereço do canal (ex.: https://www.youtube.com/@knxsels) -->
+                    <a class="rede" href="https://www.youtube.com/results?search_query=KNxSels" target="_blank" rel="noopener" aria-label="Buscar KNxSels no YouTube">
+                        <span class="icone" aria-hidden="true">▶️</span>
+                        <span>
+                            <span class="nome">YOUTUBE</span>
+                            <span class="usuario">Vídeos, clipes e gameplays gravados</span>
+                        </span>
+                    </a>
+
+                    <!-- ⚠️ TROQUE pelo link real do convite do Discord -->
+                    <a class="rede" href="https://discord.gg/SEU_CONVITE_DO_DISCORD" target="_blank" rel="noopener" aria-label="Servidor Discord do KNxSels">
+                        <span class="icone" aria-hidden="true">💬</span>
+                        <span>
+                            <span class="nome">DISCORD</span>
+                            <span class="usuario">Comunidade, avisos de live e troca de games</span>
+                        </span>
+                    </a>
+
+                    <!-- ✅ REDES EXTRAS: quando tiver os links, copie uma linha abaixo, cole aqui e remova o marcador de comentário da linha (os simbolos de menor-maior com exclamação).
+                    <a class="rede" href="https://www.instagram.com/SEU_USUARIO" target="_blank" rel="noopener"><span class="icone">📸</span><span><span class="nome">INSTAGRAM</span><span class="usuario">@seu_usuario</span></span></a>
+                    <a class="rede" href="https://www.tiktok.com/@SEU_USUARIO" target="_blank" rel="noopener"><span class="icone">🎵</span><span><span class="nome">TIKTOK</span><span class="usuario">@seu_usuario — clipes curtos das lives</span></span></a>
+                    -->
+                </div>
+            </section>
+
+            <!-- 🗓️ AGENDA DAS LIVES -->
+            <section id="horarios" class="reveal">
+                <h2>🗓️ AGENDA DAS LIVES</h2>
+                <!-- ⚠️ EDITAR AQUI: substitua os dias e horários abaixo pelos seus horários reais (use o fuso de Brasília) -->
+                <div class="grade-horarios">
+                    <div class="dia">
+                        <span class="data">Segunda-feira</span>
+                        <span class="hora">19h — 22h (exemplo)</span>
+                        <span class="status">Live marcada</span>
+                    </div>
+                    <div class="dia">
+                        <span class="data">Quarta-feira</span>
+                        <span class="hora">19h — 22h (exemplo)</span>
+                        <span class="status">Live marcada</span>
+                    </div>
+                    <div class="dia">
+                        <span class="data">Sexta-feira</span>
+                        <span class="hora">20h — 23h (exemplo)</span>
+                        <span class="status">Live marcada</span>
+                    </div>
+                    <div class="dia">
+                        <span class="data">Sábado</span>
+                        <span class="hora">Horário a definir</span>
+                        <span class="status">Ao vivo quando rolar</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 🌙 RODAPÉ -->
+        <footer>
+            <span class="marca-rodape">KNxSels</span>
+            <p>Games, lives e comunidade — jogando sem limites.</p>
+            <p>© <span id="ano">2026</span> KNxSels. Feito com 💜 para a comunidade gamer.</p>
+        </footer>
+    </div>
+
+    <script>
+        // 🎮 Acordeão da seção "Sobre Mim"
+        function abrirSobre() {
+            const conteudo = document.getElementById('conteudoSobre');
+            const seta = document.getElementById('setaSobre');
+            const botao = document.getElementById('botaoSobre');
+            const aberto = conteudo.classList.toggle('aberto');
+            seta.classList.toggle('rotacionada', aberto);
+            botao.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+        }
+
+        // 📋 Copiar nick do Discord com fallback para navegadores mais antigos
+        function copiarNick() {
+            const nick = 'KNxSels';
+            const botao = document.getElementById('botaoCopiar');
+
+            const sucesso = () => {
+                botao.textContent = '✅ Nick copiado!';
+                botao.classList.add('copiado');
+                setTimeout(() => {
+                    botao.textContent = '📋 Copiar meu nick';
+                    botao.classList.remove('copiado');
+                }, 2200);
+            };
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(nick).then(sucesso).catch(() => fallbackCopiar(nick, sucesso));
+            } else {
+                fallbackCopiar(nick, sucesso);
+            }
+        }
+
+        function fallbackCopiar(texto, sucesso) {
+            const campo = document.createElement('textarea');
+            campo.value = texto;
+            campo.style.position = 'fixed';
+            campo.style.opacity = '0';
+            document.body.appendChild(campo);
+            campo.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(campo);
+            sucesso();
+        }
+
+        // ✨ Animação de entrada ao rolar a página
+        const observador = new IntersectionObserver((entradas) => {
+            entradas.forEach((entrada) => {
+                if (entrada.isIntersecting) {
+                    entrada.target.classList.add('visivel');
+                    observador.unobserve(entrada.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach((el) => observador.observe(el));
+
+        // 📅 Ano automático no rodapé
+        document.getElementById('ano').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
