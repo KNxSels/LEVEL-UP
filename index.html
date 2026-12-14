@@ -523,6 +523,44 @@
             gap: 18px;
         }
 
+        .aviso-agenda {
+            max-width: 720px;
+            margin: 0 auto;
+            text-align: center;
+            background: rgba(25, 10, 40, 0.4);
+            border: 1px dashed rgba(199, 107, 255, 0.35);
+            border-radius: 16px;
+            padding: 45px 30px;
+        }
+
+        .aviso-agenda .emoji-agenda {
+            font-size: 44px;
+            display: block;
+            margin-bottom: 14px;
+        }
+
+        .aviso-agenda h3 {
+            color: #ffffff;
+            font-size: 22px;
+            margin-bottom: 14px;
+            letter-spacing: 1px;
+        }
+
+        .aviso-agenda p {
+            color: #d8b8ff;
+            font-size: 17px;
+            max-width: 560px;
+            margin: 0 auto 26px;
+            line-height: 1.7;
+        }
+
+        .aviso-agenda .acoes-agenda {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
         .dia {
             background: rgba(25, 10, 40, 0.4);
             border: 1px solid rgba(199, 107, 255, 0.18);
@@ -760,7 +798,7 @@
                 <div class="discord">
                     <h3>💬 FAÇA PARTE DO DISCORD</h3>
                     <p>Converse sobre games, fique por dentro das lives e conheça outros jogadores da comunidade.</p>
-                    <div class="nick" id="nickDiscord">KNxSels</div>
+                    <div class="nick" id="nickDiscord">_knx7_</div>
                     <div class="acoes-discord">
                         <button class="copiar" id="botaoCopiar" onclick="copiarNick()">📋 Copiar meu nick</button>
                         <!-- ⚠️ TROQUE "SEU_CONVITE_DO_DISCORD" pelo convite real do servidor -->
@@ -781,12 +819,11 @@
                         </span>
                     </a>
 
-                    <!-- ⚠️ O YouTube ainda está em modo de busca. Quando tiver o canal, troque o href abaixo pelo endereço do canal (ex.: https://www.youtube.com/@knxsels) -->
-                    <a class="rede" href="https://www.youtube.com/results?search_query=KNxSels" target="_blank" rel="noopener" aria-label="Buscar KNxSels no YouTube">
+                    <a class="rede" href="https://www.youtube.com/@KNxSels7" target="_blank" rel="noopener" aria-label="Canal do YouTube KNxSels">
                         <span class="icone" aria-hidden="true">▶️</span>
                         <span>
                             <span class="nome">YOUTUBE</span>
-                            <span class="usuario">Vídeos, clipes e gameplays gravados</span>
+                            <span class="usuario">youtube.com/@KNxSels7 — vídeos e gameplays gravados</span>
                         </span>
                     </a>
 
@@ -809,27 +846,14 @@
             <!-- 🗓️ AGENDA DAS LIVES -->
             <section id="horarios" class="reveal">
                 <h2>🗓️ AGENDA DAS LIVES</h2>
-                <!-- ⚠️ EDITAR AQUI: substitua os dias e horários abaixo pelos seus horários reais (use o fuso de Brasília) -->
-                <div class="grade-horarios">
-                    <div class="dia">
-                        <span class="data">Segunda-feira</span>
-                        <span class="hora">19h — 22h (exemplo)</span>
-                        <span class="status">Live marcada</span>
-                    </div>
-                    <div class="dia">
-                        <span class="data">Quarta-feira</span>
-                        <span class="hora">19h — 22h (exemplo)</span>
-                        <span class="status">Live marcada</span>
-                    </div>
-                    <div class="dia">
-                        <span class="data">Sexta-feira</span>
-                        <span class="hora">20h — 23h (exemplo)</span>
-                        <span class="status">Live marcada</span>
-                    </div>
-                    <div class="dia">
-                        <span class="data">Sábado</span>
-                        <span class="hora">Horário a definir</span>
-                        <span class="status">Ao vivo quando rolar</span>
+                <!-- ⚠️ QUANDO OS HORÁRIOS FOREM DEFINIDOS: troque este bloco .aviso-agenda por cartões de dia/horário (o CSS .dia e .grade-horarios continuam prontos para usar). -->
+                <div class="aviso-agenda">
+                    <span class="emoji-agenda" aria-hidden="true">🎲</span>
+                    <h3>Grade de horários em breve!</h3>
+                    <p>Ainda estou definindo os dias e horários das lives. Quando a transmissão rolar, o aviso sai primeiro na Twitch e no Discord — acompanha por lá pra não perder nada.</p>
+                    <div class="acoes-agenda">
+                        <a href="https://www.twitch.tv/knxsels" target="_blank" rel="noopener" class="botao">📺 Ver Twitch</a>
+                        <a href="#discord" class="botao botao-secundario">💬 Ir para o Discord</a>
                     </div>
                 </div>
             </section>
@@ -856,7 +880,7 @@
 
         // 📋 Copiar nick do Discord com fallback para navegadores mais antigos
         function copiarNick() {
-            const nick = 'KNxSels';
+            const nick = '_knx7_';
             const botao = document.getElementById('botaoCopiar');
 
             const sucesso = () => {
