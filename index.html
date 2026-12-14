@@ -565,6 +565,163 @@
             gap: 18px;
         }
 
+        /* 👥 CONTADOR DE VISITAS */
+        #contadores {
+            margin-top: 90px;
+        }
+
+        .contador-card {
+            max-width: 520px;
+            margin: 0 auto;
+            text-align: center;
+            background: #0c0c0f;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 42px 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .contador-card .emoji-contador {
+            font-size: 42px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .contador-card .rotulo {
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 20px;
+            letter-spacing: 1px;
+        }
+
+        .contador-card .badge-contador {
+            height: 44px;
+            width: auto;
+            display: block;
+            margin: 18px auto 4px;
+            border-radius: 6px;
+        }
+
+        .contador-card .obs {
+            color: #9a92a6;
+            font-size: 13px;
+            line-height: 1.6;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        /* 📊 NÚMEROS AO VIVO */
+        #stats {
+            margin-top: 90px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .stat-card {
+            background: #0c0c0f;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 24px 20px;
+            text-align: center;
+            min-height: 220px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stat-top {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #c9b8d9;
+            font-size: 13px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .stat-num {
+            font-size: 34px;
+            font-weight: 800;
+            color: #c76bff;
+            margin: 14px 0 6px;
+            text-shadow: 0 0 18px rgba(199, 107, 255, 0.35);
+        }
+
+        .stat-label {
+            color: #9a92a6;
+            font-size: 13px;
+            min-height: 18px;
+        }
+
+        .stat-link {
+            display: inline-block;
+            margin-top: 14px;
+            color: #d8b8ff;
+            font-size: 13px;
+            text-decoration: none;
+            border: 1px solid rgba(199, 107, 255, 0.35);
+            padding: 7px 14px;
+            border-radius: 999px;
+            transition: 0.25s;
+        }
+
+        .stat-link:hover {
+            background: rgba(199, 107, 255, 0.15);
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #4a4450;
+        }
+
+        .live-dot.on {
+            background: #3ddc84;
+            box-shadow: 0 0 10px #3ddc84;
+            animation: pulso 1.6s infinite;
+        }
+
+        @keyframes pulso {
+            50% { opacity: 0.35; }
+        }
+
+        .stats-obs {
+            color: #9a92a6;
+            font-size: 13px;
+            text-align: center;
+            max-width: 580px;
+            margin: 18px auto 0;
+            line-height: 1.6;
+        }
+
+        .discord-widget {
+            width: 100%;
+            height: 250px;
+            border: 0;
+            border-radius: 12px;
+            margin-top: 12px;
+        }
+
+        .discord-nota {
+            color: #9a92a6;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 12px;
+        }
+
         .dia {
             background: #0c0c0f;
             border: 1px solid rgba(255, 255, 255, 0.08);
@@ -626,7 +783,9 @@
         .discord,
         .rede,
         .dia,
-        .aviso-agenda {
+        .aviso-agenda,
+        .contador-card,
+        .stat-card {
             background-image:
                 repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.022) 0 1.5px, transparent 1.5px 3px),
                 repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.022) 0 1.5px, transparent 1.5px 3px);
@@ -685,6 +844,8 @@
                 <a href="#discord">Discord</a>
                 <a href="#redes">Redes</a>
                 <a href="#horarios">Agenda</a>
+                <a href="#contadores">Pessoas</a>
+                <a href="#stats">Números</a>
             </div>
         </nav>
 
@@ -875,6 +1036,42 @@
                     </div>
                 </div>
             </section>
+
+            <!-- 👥 CONTADOR DE VISITAS -->
+            <section id="contadores" class="reveal">
+                <h2>👥 QUEM TÁ POR AQUI</h2>
+                <div class="contador-card">
+                    <span class="emoji-contador" aria-hidden="true">👋</span>
+                    <p class="rotulo">Visitas no site</p>
+                    <!-- ⚠️ TROQUE o valor de page_id (ex.: knxsels.landing2) se quiser zerar/recomeçar a contagem. O contador é gratuito e não precisa de cadastro. -->
+                    <img class="badge-contador" alt="Contador de visitas do site KNxSels" src="https://visitor-badge.laobi.icu/badge?page_id=knxsels.landing&title=visitas">
+                    <p class="obs">Cada vez que alguém abre a página, a contagem sobe. Não identifica pessoas nem separa visitantes únicos — é só a força do nosso cantinho gamer.</p>
+                </div>
+            </section>
+
+            <!-- 📊 NÚMEROS AO VIVO (inscritos, seguidores, membros) -->
+            <section id="stats" class="reveal">
+                <h2>📊 NÚMEROS AO VIVO</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-top"><span aria-hidden="true">▶️</span><span>YouTube</span><span class="live-dot" id="ytDot"></span></div>
+                        <div class="stat-num" id="ytSubs">—</div>
+                        <div class="stat-label">inscritos no canal</div>
+                        <a class="stat-link" href="https://www.youtube.com/@KNxSels7" target="_blank" rel="noopener">Visitar canal</a>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-top"><span aria-hidden="true">🟣</span><span>Twitch</span><span class="live-dot" id="twDot"></span></div>
+                        <div class="stat-num" id="twFollowers">—</div>
+                        <div class="stat-label" id="twStatus">carregando...</div>
+                        <a class="stat-link" href="https://www.twitch.tv/knxsels" target="_blank" rel="noopener">Seguir na Twitch</a>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-top"><span aria-hidden="true">💬</span><span>Discord</span><span class="live-dot" id="dcDot"></span></div>
+                        <div id="dcArea"></div>
+                    </div>
+                </div>
+                <p class="stats-obs">Os números se atualizam sozinhos a cada 2 minutos enquanto a página fica aberta. A Twitch já funciona; YouTube e Discord seguem os passos da seção 3.8 do guia.</p>
+            </section>
         </main>
 
         <!-- 🌙 RODAPÉ -->
@@ -928,6 +1125,83 @@
             document.body.removeChild(campo);
             sucesso();
         }
+
+        // 📊 NÚMEROS AO VIVO — atualiza sozinho a cada 2 minutos
+        const YOUTUBE_CHANNEL_ID = 'UCWQYjvnIQYMgz8vSIKWDPWQ';
+        const YOUTUBE_API_KEY = '';      // ⚠️ guia 3.8: chave grátis do YouTube Data API v3
+        const TWITCH_LOGIN = 'knxsels';
+        const DISCORD_GUILD_ID = '';     // ⚠️ guia 3.8: ative o Widget do servidor e cole o ID
+
+        const $ = (id) => document.getElementById(id);
+
+        function formatarNumero(n) {
+            if (!/^\d+$/.test(String(n).trim())) return n;
+            const v = Number(n);
+            if (v >= 1000000) return (v / 1000000).toFixed(1).replace(/\.0$/, '') + ' mi';
+            if (v >= 1000) return (v / 1000).toFixed(1).replace(/\.0$/, '') + ' mil';
+            return String(v);
+        }
+
+        async function texto(url) {
+            const r = await fetch(url, { cache: 'no-store' });
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return (await r.text()).trim();
+        }
+
+        async function atualizarTwitch() {
+            try {
+                const seguidores = await texto('https://decapi.me/twitch/followcount/' + TWITCH_LOGIN);
+                $('twFollowers').textContent = formatarNumero(seguidores);
+            } catch (e) { /* mantém o último valor se o serviço cair */ }
+            try {
+                const json = JSON.parse(await texto('https://img.shields.io/twitch/status/' + TWITCH_LOGIN + '.json'));
+                const aoVivo = json.value === 'online';
+                $('twStatus').textContent = aoVivo ? '🔴 AO VIVO AGORA' : '⚡ offline no momento';
+                $('twDot').classList.toggle('on', aoVivo);
+            } catch (e) {}
+        }
+
+        async function atualizarYouTube() {
+            if (!YOUTUBE_API_KEY) {
+                $('ytSubs').textContent = '—';
+                $('ytSubs').nextElementSibling.textContent = 'inscritos (configure a chave no guia 3.8)';
+                return;
+            }
+            try {
+                const url = 'https://www.googleapis.com/youtube/v3/channels?part=statistics&id=' + YOUTUBE_CHANNEL_ID + '&key=' + YOUTUBE_API_KEY;
+                const dados = await (await fetch(url, { cache: 'no-store' })).json();
+                const subs = dados.items && dados.items[0] && dados.items[0].statistics && dados.items[0].statistics.subscriberCount;
+                if (subs) {
+                    $('ytSubs').textContent = formatarNumero(subs);
+                    $('ytDot').classList.add('on');
+                }
+            } catch (e) {}
+        }
+
+        function montarDiscord() {
+            const area = $('dcArea');
+            if (!DISCORD_GUILD_ID) {
+                area.innerHTML = '<div class="stat-num" style="font-size:26px">—</div><div class="stat-label">membros online</div><p class="discord-nota">Ative o Widget do servidor (guia 3.8) pra mostrar a lista ao vivo aqui.</p>';
+                return;
+            }
+            const iframe = document.createElement('iframe');
+            iframe.className = 'discord-widget';
+            iframe.src = 'https://discord.com/widget?id=' + DISCORD_GUILD_ID + '&theme=dark';
+            iframe.setAttribute('allowtransparency', 'true');
+            iframe.setAttribute('frameborder', '0');
+            iframe.setAttribute('sandbox', 'allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts');
+            area.appendChild(iframe);
+            $('dcDot').classList.add('on');
+        }
+
+        function atualizarNumerosAoVivo() {
+            atualizarTwitch();
+            atualizarYouTube();
+        }
+
+        montarDiscord();
+        atualizarNumerosAoVivo();
+        setInterval(atualizarNumerosAoVivo, 120000);
 
         // ✨ Animação de entrada ao rolar a página
         const observador = new IntersectionObserver((entradas) => {
