@@ -5,13 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KNxSels | LEVEL UP — Lives, Games e Comunidade</title>
     <meta name="description" content="KNxSels: criador de conteúdo de games. Lives de Albion Online, The Isle, Minecraft, Roblox e muito mais. Jogue sem limites!">
-    <meta name="theme-color" content="#121212">
+    <meta name="theme-color" content="#050506">
 
     <!-- 📊 COMPARTILHAMENTO DO LINK (Open Graph) -->
+    <!-- ⚠️ ENDEREÇO DO SITE: após renomear o repositório para KNxSels.github.io, este é o endereço da raiz (sem pasta). Se usar outro nome de pasta, troque a URL abaixo, ex.: https://knxsels.github.io/site/ -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="KNxSels | LEVEL UP">
     <meta property="og:description" content="Games, gameplay e momentos épicos. Albion Online, The Isle, Minecraft, Roblox e uma comunidade gamer.">
-    <meta property="og:url" content="https://knxsels.github.io/teste-gaming-2/">
+    <meta property="og:url" content="https://knxsels.github.io/">
+    <meta name="twitter:card" content="summary">
+    <link rel="canonical" href="https://knxsels.github.io/">
 
     <!-- 🎮 FAVICON embutido (não gera erro 404) -->
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%AE%3C/text%3E%3C/svg%3E">
@@ -28,21 +31,22 @@
         }
 
         body {
-            background-color: #121212;
+            background-color: #050506;
             color: #ffffff;
             font-family: 'Segoe UI', Arial, sans-serif;
             overflow-x: hidden;
             line-height: 1.6;
         }
 
-        /* ⬛ FUNDO PRETO CARBONO COM TEXTURA */
+        /* ⬛ FUNDO PRETO FIBRA DE CARBONO (WOVEN) */
         .fundo {
-            background-color: #121212;
+            background-color: #050506;
             background-image:
-                radial-gradient(circle at top center, rgba(45, 0, 75, 0.25), transparent 60%),
-                linear-gradient(rgba(30, 30, 30, 0.3) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(30, 30, 30, 0.3) 1px, transparent 1px);
-            background-size: 100% 100%, 20px 20px, 20px 20px;
+                radial-gradient(circle at 50% -10%, rgba(255, 255, 255, 0.035), transparent 55%),
+                radial-gradient(circle at 50% -10%, rgba(199, 107, 255, 0.05), transparent 45%),
+                repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.022) 0 1.5px, transparent 1.5px 3px),
+                repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.022) 0 1.5px, transparent 1.5px 3px);
+            background-size: 100% 100%, 100% 100%, 5px 5px, 5px 5px;
             min-height: 100vh;
             position: relative;
         }
@@ -54,8 +58,8 @@
             top: 0;
             width: 150px;
             height: 100%;
-            background: linear-gradient(90deg, rgba(199, 107, 255, 0.12), transparent);
-            border-right: 1px solid rgba(199, 107, 255, 0.15);
+            background: linear-gradient(90deg, rgba(199, 107, 255, 0.035), transparent);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
             pointer-events: none;
             z-index: 0;
         }
@@ -66,8 +70,8 @@
             top: 0;
             width: 150px;
             height: 100%;
-            background: linear-gradient(-90deg, rgba(199, 107, 255, 0.12), transparent);
-            border-left: 1px solid rgba(199, 107, 255, 0.15);
+            background: linear-gradient(-90deg, rgba(199, 107, 255, 0.035), transparent);
+            border-left: 1px solid rgba(255, 255, 255, 0.05);
             pointer-events: none;
             z-index: 0;
         }
@@ -82,9 +86,9 @@
             justify-content: space-between;
             gap: 15px;
             padding: 14px 28px;
-            background: rgba(18, 18, 18, 0.75);
+            background: rgba(5, 5, 8, 0.82);
             backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(199, 107, 255, 0.12);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
         }
 
         nav .marca {
@@ -206,7 +210,7 @@
             font-weight: 600;
             transition: all 0.3s ease;
             cursor: pointer;
-            background: rgba(25, 10, 40, 0.5);
+            background: rgba(15, 9, 24, 0.6);
         }
 
         .botao:hover {
@@ -243,8 +247,8 @@
         }
 
         .card-jogo {
-            background: rgba(25, 10, 40, 0.4);
-            border: 1px solid rgba(199, 107, 255, 0.18);
+            background: #0c0c0f;
+            border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 16px;
             padding: 30px 24px;
             transition: all 0.3s ease;
@@ -286,8 +290,8 @@
 
         /* ✅ SEÇÃO SOBRE MIM CLICÁVEL */
         .sobre-mim-container {
-            background: rgba(25, 10, 40, 0.4);
-            border: 1px solid rgba(199, 107, 255, 0.18);
+            background: #0c0c0f;
+            border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 16px;
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
             overflow: hidden;
@@ -364,8 +368,8 @@
 
         /* 📺 PLAYER DA TWITCH */
         .player-wrapper {
-            background: rgba(25, 10, 40, 0.4);
-            border: 1px solid rgba(199, 107, 255, 0.18);
+            background: #0c0c0f;
+            border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 16px;
             padding: 18px;
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
@@ -400,8 +404,8 @@
         }
 
         .discord {
-            background: rgba(40, 45, 80, 0.3);
-            border: 1px solid rgba(88, 101, 242, 0.25);
+            background: #0b0c14;
+            border: 1px solid rgba(88, 101, 242, 0.18);
             border-radius: 16px;
             padding: 50px 35px;
             text-align: center;
@@ -487,8 +491,8 @@
             align-items: center;
             gap: 18px;
             padding: 22px 24px;
-            background: rgba(25, 10, 40, 0.4);
-            border: 1px solid rgba(199, 107, 255, 0.18);
+            background: #0c0c0f;
+            border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 16px;
             text-decoration: none;
             color: #ffffff;
@@ -527,7 +531,7 @@
             max-width: 720px;
             margin: 0 auto;
             text-align: center;
-            background: rgba(25, 10, 40, 0.4);
+            background: #0c0c0f;
             border: 1px dashed rgba(199, 107, 255, 0.35);
             border-radius: 16px;
             padding: 45px 30px;
@@ -562,8 +566,8 @@
         }
 
         .dia {
-            background: rgba(25, 10, 40, 0.4);
-            border: 1px solid rgba(199, 107, 255, 0.18);
+            background: #0c0c0f;
+            border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 14px;
             padding: 22px;
             text-align: center;
@@ -596,10 +600,10 @@
         footer {
             text-align: center;
             padding: 60px 25px 40px;
-            color: #8a7699;
+            color: #7a7285;
             font-size: 15px;
             margin-top: 80px;
-            border-top: 1px solid rgba(199, 107, 255, 0.1);
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
         }
 
         footer .marca-rodape {
@@ -613,6 +617,20 @@
 
         footer p {
             margin-bottom: 8px;
+        }
+
+        /* 🧶 TEXTURA DE FIBRA DE CARBONO NOS PAINÉIS */
+        .card-jogo,
+        .sobre-mim-container,
+        .player-wrapper,
+        .discord,
+        .rede,
+        .dia,
+        .aviso-agenda {
+            background-image:
+                repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.022) 0 1.5px, transparent 1.5px 3px),
+                repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.022) 0 1.5px, transparent 1.5px 3px);
+            background-size: 5px 5px, 5px 5px;
         }
 
         /* ✨ ANIMAÇÃO DE ENTRADA */
