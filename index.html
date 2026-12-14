@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
@@ -14,25 +14,25 @@
         body {
             background-color: #000000;
             color: #ffffff;
-            font-family: Arial, sans-serif;
+            font-family: 'Segoe UI', Arial, sans-serif;
             overflow-x: hidden;
         }
 
         .fundo {
-            background: radial-gradient(circle, #2d004b, #000000);
+            background: radial-gradient(circle at top center, #2d004b, #000000 60%);
             min-height: 100vh;
             position: relative;
         }
 
-        /* 🌿 RAÍZES DECORATIVAS */
+        /* 🌿 RAÍZES DECORATIVAS NAS LATERAIS */
         .raiz-esquerda {
             position: fixed;
             left: 0;
             top: 0;
-            width: 180px;
+            width: 150px;
             height: 100%;
-            background: linear-gradient(90deg, rgba(199, 107, 255, 0.15), transparent);
-            border-right: 1px solid rgba(199, 107, 255, 0.3);
+            background: linear-gradient(90deg, rgba(199, 107, 255, 0.12), transparent);
+            border-right: 1px solid rgba(199, 107, 255, 0.2);
             pointer-events: none;
         }
 
@@ -40,114 +40,131 @@
             position: fixed;
             right: 0;
             top: 0;
-            width: 180px;
+            width: 150px;
             height: 100%;
-            background: linear-gradient(-90deg, rgba(199, 107, 255, 0.15), transparent);
-            border-left: 1px solid rgba(199, 107, 255, 0.3);
+            background: linear-gradient(-90deg, rgba(199, 107, 255, 0.12), transparent);
+            border-left: 1px solid rgba(199, 107, 255, 0.2);
             pointer-events: none;
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1100px;
             margin: 0 auto;
-            padding: 60px 30px;
+            padding: 60px 25px;
             position: relative;
             z-index: 1;
         }
 
         header {
             text-align: center;
-            padding: 80px 0;
+            padding: 70px 0 90px;
         }
 
         .logo {
-            font-size: 60px;
-            font-weight: bold;
+            font-size: 72px;
+            font-weight: 900;
             color: #c76bff;
-            text-shadow: 0 0 20px #c76bff;
-            margin-bottom: 25px;
+            text-shadow: 0 0 30px rgba(199, 107, 255, 0.8), 0 0 60px rgba(199, 107, 255, 0.4);
+            margin-bottom: 10px;
+            letter-spacing: 4px;
         }
 
         .slogan {
-            font-size: 42px;
+            font-size: 38px;
             color: #ffffff;
-            text-shadow: 0 0 15px #c76bff;
-            margin-bottom: 30px;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+            margin-bottom: 25px;
+            font-weight: 300;
+            letter-spacing: 2px;
         }
 
         .intro {
-            color: #e4c9ff;
-            font-size: 24px;
-            margin-bottom: 40px;
-            max-width: 900px;
+            color: #d8b8ff;
+            font-size: 20px;
+            margin-bottom: 50px;
+            max-width: 800px;
             margin-left: auto;
             margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .botoes-principais {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
         }
 
         .botao {
             display: inline-block;
-            padding: 20px 40px;
-            margin: 15px;
+            padding: 18px 45px;
             border: 2px solid #c76bff;
-            color: white;
+            color: #ffffff;
             text-decoration: none;
-            border-radius: 12px;
-            box-shadow: 0 0 15px #c76bff;
-            font-size: 20px;
+            border-radius: 50px;
+            box-shadow: 0 0 20px rgba(199, 107, 255, 0.3), inset 0 0 20px rgba(199, 107, 255, 0.05);
+            font-size: 18px;
+            font-weight: 600;
             transition: all 0.3s ease;
             cursor: pointer;
+            background: rgba(45, 0, 75, 0.3);
         }
 
         .botao:hover {
-            background-color: #c76bff;
-            box-shadow: 0 0 35px #c76bff;
-            transform: translateY(-4px);
+            background: rgba(199, 107, 255, 0.25);
+            box-shadow: 0 0 40px rgba(199, 107, 255, 0.5), inset 0 0 30px rgba(199, 107, 255, 0.15);
+            transform: translateY(-3px);
         }
 
         h2 {
             text-align: center;
             color: #c76bff;
-            text-shadow: 0 0 12px #c76bff;
-            margin: 80px 0 40px;
-            font-size: 36px;
+            text-shadow: 0 0 15px rgba(199, 107, 255, 0.4);
+            margin: 100px 0 40px;
+            font-size: 34px;
+            letter-spacing: 3px;
         }
 
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 35px;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
         }
 
         .card {
-            background-color: rgba(40, 10, 70, 0.6);
-            border: 1px solid #8832c2;
-            border-radius: 20px;
-            padding: 40px;
-            box-shadow: 0 0 15px rgba(199, 107, 255, 0.2);
+            background: linear-gradient(135deg, rgba(45, 0, 75, 0.5), rgba(30, 0, 60, 0.4));
+            border: 1px solid rgba(199, 107, 255, 0.25);
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(199, 107, 255, 0.05);
             transition: all 0.3s ease;
         }
 
         .card:hover {
-            transform: scale(1.03);
-            box-shadow: 0 0 30px rgba(199, 107, 255, 0.4);
+            transform: translateY(-5px);
+            border-color: rgba(199, 107, 255, 0.5);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), 0 0 30px rgba(199, 107, 255, 0.15);
         }
 
         .card h3 {
             color: #c76bff;
-            margin-bottom: 20px;
-            font-size: 28px;
+            margin-bottom: 15px;
+            font-size: 22px;
         }
 
         .card p {
-            font-size: 20px;
+            font-size: 17px;
+            color: #d8c8f0;
+            line-height: 1.6;
+            margin-bottom: 20px;
         }
 
         /* ✅ SEÇÃO SOBRE MIM CLICÁVEL */
         .sobre-mim-container {
-            background-color: rgba(40, 10, 70, 0.6);
-            border: 1px solid #8832c2;
-            border-radius: 20px;
-            box-shadow: 0 0 15px rgba(199, 107, 255, 0.2);
+            background: linear-gradient(135deg, rgba(45, 0, 75, 0.5), rgba(30, 0, 60, 0.4));
+            border: 1px solid rgba(199, 107, 255, 0.25);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
             overflow: hidden;
         }
 
@@ -157,82 +174,125 @@
             background: transparent;
             border: none;
             color: #c76bff;
-            font-size: 32px;
-            font-weight: bold;
-            text-shadow: 0 0 12px #c76bff;
+            font-size: 24px;
+            font-weight: 700;
+            text-shadow: 0 0 12px rgba(199, 107, 255, 0.3);
             cursor: pointer;
             transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
         }
 
         .botao-sobre:hover {
-            background-color: rgba(199, 107, 255, 0.1);
+            background: rgba(199, 107, 255, 0.08);
+        }
+
+        .seta {
+            transition: transform 0.4s ease;
+        }
+
+        .seta.rotacionada {
+            transform: rotate(180deg);
         }
 
         .conteudo-sobre {
             max-height: 0;
             overflow: hidden;
             transition: max-height 0.8s ease;
-            padding: 0 40px;
+            padding: 0 35px;
         }
 
         .conteudo-sobre.aberto {
-            max-height: 5000px;
-            padding: 0 40px 40px;
+            max-height: 8000px;
+            padding: 0 35px 40px;
         }
 
         .conteudo-sobre p {
-            font-size: 20px;
-            line-height: 1.7;
-            margin-bottom: 25px;
-            color: #e4c9ff;
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 18px;
+            color: #e0ccff;
         }
 
         .conteudo-sobre .jogo {
             color: #c76bff;
-            font-weight: bold;
-            font-size: 26px;
-            margin: 50px 0 25px;
-            text-align: center;
+            font-weight: 700;
+            font-size: 22px;
+            margin: 45px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(199, 107, 255, 0.2);
         }
 
+        /* DISCORD */
         .discord {
-            background-color: rgba(88, 101, 242, 0.2);
-            border: 1px solid #5865f2;
-            border-radius: 20px;
-            padding: 50px;
+            background: linear-gradient(135deg, rgba(88, 101, 242, 0.15), rgba(60, 80, 200, 0.08));
+            border: 1px solid rgba(88, 101, 242, 0.3);
+            border-radius: 16px;
+            padding: 50px 35px;
             text-align: center;
-            box-shadow: 0 0 15px rgba(88, 101, 242, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .discord h3 {
+            color: #5865f2;
+            font-size: 26px;
+            margin-bottom: 15px;
+        }
+
+        .discord p {
+            font-size: 19px;
+            color: #d0d4ff;
+            margin-bottom: 10px;
         }
 
         .nick {
-            font-size: 38px;
-            font-weight: bold;
-            margin: 25px 0;
+            font-size: 36px;
+            font-weight: 700;
+            margin: 20px 0;
+            color: #ffffff;
+            text-shadow: 0 0 15px rgba(88, 101, 242, 0.4);
         }
 
         .copiar {
-            padding: 18px 35px;
-            background-color: #5865f2;
+            padding: 14px 35px;
+            background: linear-gradient(135deg, #5865f2, #4854e0);
             border: none;
             color: white;
-            border-radius: 12px;
+            border-radius: 50px;
             cursor: pointer;
-            font-size: 20px;
+            font-size: 17px;
+            font-weight: 600;
             transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(88, 101, 242, 0.3);
         }
 
         .copiar:hover {
-            box-shadow: 0 0 25px #5865f2;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(88, 101, 242, 0.4);
         }
 
-        @media (max-width: 600px) {
+        footer {
+            text-align: center;
+            padding: 60px 0 40px;
+            color: #775599;
+            font-size: 15px;
+        }
+
+        footer p {
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 768px) {
             .raiz-esquerda, .raiz-direita { display: none; }
-            .logo { font-size: 40px; }
-            .slogan { font-size: 30px; }
-            .intro { font-size: 18px; }
-            .card { padding: 25px; }
+            .logo { font-size: 48px; }
+            .slogan { font-size: 24px; }
+            .intro { font-size: 17px; }
+            h2 { font-size: 26px; margin-top: 70px; }
             .conteudo-sobre { padding: 0 20px; }
             .conteudo-sobre.aberto { padding: 0 20px 25px; }
+            .botao-sobre { font-size: 19px; padding: 25px 15px; }
         }
     </style>
 </head>
@@ -243,136 +303,60 @@
         <div class="raiz-direita"></div>
 
         <div class="container">
+            <!-- CABEÇALHO -->
             <header>
-                <div class="logo">KNxSels</div>
-                <h1 class="slogan">PLAY WITHOUT LIMITS</h1>
+                <h1 class="logo">KNxSels</h1>
+                <p class="slogan">PLAY WITHOUT LIMITS</p>
                 <p class="intro">Bem-vindo ao universo KNxSels. Games, gameplay e momentos épicos. Entre, acompanhe as novidades e faça parte dessa jornada.</p>
-                <a href="https://twitch.tv/knxsels" target="_blank" class="botao">Assistir na Twitch</a>
-                <a href="#discord" class="botao">Conhecer o Discord</a>
+                <div class="botoes-principais">
+                    <a href="https://twitch.tv/knxsels" target="_blank" class="botao">📺 Assistir na Twitch</a>
+                    <a href="#discord" class="botao">💬 Conhecer o Discord</a>
+                </div>
             </header>
 
-            <h2>SOBRE MIM</h2>
-            <!-- ✅ SEÇÃO CLICÁVEL -->
+            <!-- SOBRE MIM -->
+            <h2>🎮 SOBRE MIM</h2>
             <div class="sobre-mim-container">
-                <button class="botao-sobre" onclick="abrirSobre()">🎮 CLIQUE AQUI PARA CONHECER O KNxSELS ▼</button>
+                <button class="botao-sobre" onclick="abrirSobre()">
+                    <span>🎮 CLIQUE AQUI PARA CONHECER O KNxSELS</span>
+                    <span class="seta" id="setaSobre">▼</span>
+                </button>
                 <div class="conteudo-sobre" id="conteudoSobre">
                     <p>Seja muito bem-vindo ao meu espaço!</p>
-                    <p>Eu sou o KNxSels.</p>
-                    <p>Sou um criador de conteúdo apaixonado pelo universo dos games.</p>
-                    <p>Meu objetivo é transformar cada gameplay em uma experiência divertida.</p>
-                    <p>Aqui, os jogos são muito mais do que apenas entretenimento.</p>
-                    <p>São aventuras, desafios, descobertas e momentos inesquecíveis.</p>
-                    <p>Gosto de explorar diferentes mundos e estilos de jogo.</p>
-                    <p>Cada jogo tem sua própria história.</p>
-                    <p>Cada live traz uma experiência diferente.</p>
-                    <p>E cada pessoa que acompanha faz parte dessa jornada.</p>
-                    <p>Meu conteúdo é voltado para quem gosta de games.</p>
-                    <p>Seja você um jogador casual ou alguém que passa horas jogando.</p>
-                    <p>Aqui, sempre existe espaço para uma nova aventura.</p>
-                    <p>Não importa qual seja o jogo do momento.</p>
-                    <p>O importante é aproveitar a experiência.</p>
-                    <p>Gosto de compartilhar minhas partidas ao vivo.</p>
-                    <p>Mostrar minhas conquistas.</p>
-                    <p>Enfrentar desafios.</p>
-                    <p>Aprender coisas novas.</p>
-                    <p>E, principalmente, me divertir durante o caminho.</p>
-                    <p>Meu canal tem uma proposta simples.</p>
-                    <p>Jogar, explorar e criar momentos com a comunidade.</p>
-                    <p>Cada transmissão pode trazer uma surpresa.</p>
-                    <p>Às vezes, uma aventura tranquila.</p>
-                    <p>Outras vezes, uma partida cheia de desafios.</p>
-                    <p>Também gosto de descobrir jogos diferentes.</p>
-                    <p>Testar possibilidades.</p>
-                    <p>Conhecer novas mecânicas.</p>
-                    <p>E experimentar diferentes estilos de gameplay.</p>
-                    <p>Essa é a essência do KNxSels.</p>
+                    <p>Eu sou o KNxSels. Sou um criador de conteúdo apaixonado pelo universo dos games. Meu objetivo é transformar cada gameplay em uma experiência divertida.</p>
+                    <p>Aqui, os jogos são muito mais do que apenas entretenimento. São aventuras, desafios, descobertas e momentos inesquecíveis.</p>
+                    <p>Gosto de explorar diferentes mundos e estilos de jogo. Cada jogo tem sua própria história. Cada live traz uma experiência diferente. E cada pessoa que acompanha faz parte dessa jornada.</p>
+                    <p>Meu conteúdo é voltado para quem gosta de games. Seja você um jogador casual ou alguém que passa horas jogando. Aqui, sempre existe espaço para uma nova aventura.</p>
+                    <p>Gosto de compartilhar minhas partidas ao vivo, mostrar minhas conquistas, enfrentar desafios, aprender coisas novas e, principalmente, me divertir durante o caminho.</p>
 
                     <p class="jogo">⚔️ ALBION ONLINE</p>
-                    <p>Um dos jogos que fazem parte das minhas lives é Albion Online.</p>
-                    <p>Um MMORPG com um mundo aberto cheio de possibilidades.</p>
-                    <p>Em Albion, cada jogador pode construir seu próprio caminho.</p>
-                    <p>O jogo oferece exploração, combate e progressão.</p>
-                    <p>Existem diferentes regiões para conhecer.</p>
-                    <p>Equipamentos para conquistar.</p>
-                    <p>Recursos para coletar.</p>
-                    <p>E muitas atividades para realizar.</p>
-                    <p>Uma das características mais interessantes é a liberdade.</p>
-                    <p>Cada jogador pode desenvolver seu próprio estilo.</p>
-                    <p>É possível explorar o mundo.</p>
-                    <p>Participar de batalhas.</p>
-                    <p>Evoluir equipamentos.</p>
-                    <p>E descobrir novas estratégias.</p>
-                    <p>Durante as lives, cada aventura pode ser diferente.</p>
-                    <p>Uma jornada pode começar com uma simples exploração.</p>
-                    <p>E terminar em uma grande batalha.</p>
-                    <p>Albion oferece muitas possibilidades.</p>
-                    <p>Sempre existe algo novo para aprender.</p>
-                    <p>E é isso que torna o jogo tão interessante.</p>
+                    <p>Um dos jogos que fazem parte das minhas lives é Albion Online. Um MMORPG com um mundo aberto cheio de possibilidades. Em Albion, cada jogador pode construir seu próprio caminho.</p>
+                    <p>O jogo oferece exploração, combate e progressão. Existem diferentes regiões para conhecer, equipamentos para conquistar, recursos para coletar e muitas atividades para realizar.</p>
+                    <p>Uma das características mais interessantes é a liberdade. Cada jogador pode desenvolver seu próprio estilo. É possível explorar o mundo, participar de batalhas, evoluir equipamentos e descobrir novas estratégias.</p>
+                    <p>Durante as lives, cada aventura pode ser diferente. Uma jornada pode começar com uma simples exploração e terminar em uma grande batalha. Albion oferece muitas possibilidades — sempre existe algo novo para aprender.</p>
 
                     <p class="jogo">🦖 THE ISLE</p>
-                    <p>Outro jogo presente nas minhas transmissões é The Isle.</p>
-                    <p>Um jogo de sobrevivência em um mundo dominado por dinossauros.</p>
-                    <p>Nele, a natureza é parte fundamental da experiência.</p>
-                    <p>Cada ambiente possui seus próprios desafios.</p>
-                    <p>A sobrevivência exige atenção.</p>
-                    <p>Explorar pode ser uma aventura.</p>
-                    <p>Encontrar outros dinossauros pode mudar completamente uma partida.</p>
-                    <p>O mundo é cheio de possibilidades.</p>
-                    <p>Cada espécie possui características diferentes.</p>
-                    <p>E cada escolha pode influenciar a jornada.</p>
-                    <p>Gosto da proposta de sobrevivência do jogo.</p>
-                    <p>Da exploração de ambientes.</p>
-                    <p>Da experiência de viver como um dinossauro.</p>
-                    <p>E dos desafios que aparecem pelo caminho.</p>
-                    <p>As partidas podem trazer momentos inesperados.</p>
-                    <p>Algumas vezes, a aventura é tranquila.</p>
-                    <p>Em outras, é necessário ter bastante estratégia.</p>
-                    <p>The Isle oferece uma experiência diferente.</p>
-                    <p>É um jogo para quem gosta de natureza e sobrevivência.</p>
-                    <p>E sempre pode render uma boa história durante a live.</p>
+                    <p>Outro jogo presente nas minhas transmissões é The Isle. Um jogo de sobrevivência em um mundo dominado por dinossauros. Nele, a natureza é parte fundamental da experiência.</p>
+                    <p>Cada ambiente possui seus próprios desafios. A sobrevivência exige atenção. Explorar pode ser uma aventura. Encontrar outros dinossauros pode mudar completamente uma partida.</p>
+                    <p>Cada espécie possui características diferentes e cada escolha pode influenciar a jornada. Gosto da proposta de sobrevivência do jogo, da exploração de ambientes, da experiência de viver como um dinossauro e dos desafios que aparecem pelo caminho.</p>
+                    <p>The Isle oferece uma experiência diferente. É um jogo para quem gosta de natureza e sobrevivência — e sempre pode render uma boa história durante a live!</p>
 
                     <p class="jogo">⛏️ MINECRAFT</p>
-                    <p>Minecraft também faz parte do conteúdo do KNxSels.</p>
-                    <p>Um dos jogos mais conhecidos do mundo.</p>
-                    <p>Um universo praticamente infinito de possibilidades.</p>
-                    <p>Nele, posso construir praticamente qualquer coisa.</p>
-                    <p>Explorar cavernas.</p>
-                    <p>Descobrir estruturas.</p>
-                    <p>Enfrentar criaturas.</p>
-                    <p>Coletar recursos.</p>
-                    <p>E desenvolver grandes projetos.</p>
-                    <p>Minecraft permite jogar de muitas maneiras.</p>
-                    <p>Algumas aventuras são focadas em sobrevivência.</p>
-                    <p>Outras são voltadas para construção.</p>
-                    <p>Também existem desafios e experiências com modificações.</p>
-                    <p>Os mods podem adicionar novas funcionalidades.</p>
-                    <p>Novas criaturas.</p>
-                    <p>Novos equipamentos.</p>
-                    <p>E diferentes formas de jogar.</p>
-                    <p>Gosto de explorar essas possibilidades.</p>
-                    <p>Criar construções.</p>
-                    <p>Melhorar meu mundo.</p>
-                    <p>E descobrir novidades.</p>
-                    <p>Cada mundo pode contar uma história diferente.</p>
-                    <p>Uma simples exploração pode levar a uma grande descoberta.</p>
-                    <p>E uma pequena construção pode virar um projeto enorme.</p>
-                    <p>Minecraft é liberdade para criar.</p>
-                    <p>É criatividade.</p>
-                    <p>É exploração.</p>
-                    <p>É sobrevivência.</p>
-                    <p>É diversão.</p>
-                    <p>E sempre existe algo novo para fazer.</p>
+                    <p>Minecraft também faz parte do conteúdo do KNxSels. Um dos jogos mais conhecidos do mundo. Um universo praticamente infinito de possibilidades.</p>
+                    <p>Nele, posso construir praticamente qualquer coisa. Explorar cavernas, descobrir estruturas, enfrentar criaturas, coletar recursos e desenvolver grandes projetos.</p>
+                    <p>Minecraft permite jogar de muitas maneiras: sobrevivência, construção, com mods... Os mods podem adicionar novas funcionalidades, criaturas, equipamentos e diferentes formas de jogar.</p>
+                    <p>Cada mundo pode contar uma história diferente. Uma simples exploração pode levar a uma grande descoberta. E uma pequena construção pode virar um projeto enorme.</p>
+                    <p>Minecraft é liberdade para criar. É criatividade, é exploração, é sobrevivência, é diversão — e sempre existe algo novo para fazer.</p>
 
                     <p class="jogo">🏙️ ROBLOX</p>
-                    <p>Roblox também está presente nas minhas lives.</p>
-                    <p>Uma plataforma com milhares de experiências diferentes.</p>
-                    <p>Cada jogo oferece uma proposta própria.</p>
-                    <p>Existem aventuras.</p>
-                    <p>Jogos de sobrevivência.</p>
-                    <p>Simuladores.</p>
-                    <p>Experiências de exploração.</p>
-                    <p>Jogos de combate.</p>
-                    <p>E muitos outros estilos.</p>
-                    <p>Uma das coisas mais interessantes do Roblox é sua variedade.</p>
-                    <p>Sempre existe algo diferente para experimentar.</p>
-                    <
+                    <p>Roblox também está presente nas minhas lives. Uma plataforma com milhares de experiências diferentes. Aventuras, sobrevivência, simuladores, exploração, combate... sempre existe algo diferente para experimentar!</p>
+                    <p>Posso conhecer novos mapas, testar diferentes experiências, participar de desafios e descobrir jogos que ainda não conhecia. Algumas partidas são competitivas, outras são simplesmente para se divertir.</p>
+                    <p>Também existem jogos que exigem estratégia, trabalho em equipe e muita criatividade. O Roblox permite experiências muito variadas — por isso, cada live pode ser diferente. Nunca sabemos exatamente qual será a próxima aventura!</p>
+
+                    <p class="jogo">🎮 OUTROS JOGOS E AVENTURAS</p>
+                    <p>Além desses jogos, também gosto de experimentar outras opções. O universo gamer é muito grande. Existem muitos títulos interessantes para conhecer — aventura, construção, estratégia, multiplayer...</p>
+                    <p>Também gosto de conhecer jogos que estão em alta, testar novidades, descobrir mecânicas diferentes e encontrar novas formas de me divertir. Não quero ficar preso a apenas um estilo. Quero explorar diferentes universos, conhecer novos desafios e compartilhar essas experiências.</p>
+
+                    <p class="jogo
+
+                    
