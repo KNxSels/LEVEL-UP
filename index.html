@@ -9,174 +9,117 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', sans-serif;
         }
 
         body {
-            background-color: #050505;
-            color: #fff;
-            overflow-x: hidden;
+            background-color: #000000;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
         }
 
-        /* Fundo com partículas simples */
-        .particles {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            background: radial-gradient(circle at center, #2b0047 0%, #000 70%);
+        .fundo {
+            background: radial-gradient(circle, #2d004b, #000000);
+            min-height: 100vh;
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1100px;
             margin: 0 auto;
-            padding: 20px;
+            padding: 40px 20px;
         }
 
-        /* Cabeçalho */
         header {
             text-align: center;
-            padding: 60px 20px;
+            padding: 50px 0;
         }
 
         .logo {
-            font-size: 42px;
-            font-weight: 900;
-            color: #b44aff;
-            text-shadow: 0 0 12px #b44aff, 0 0 24px #7b22c2;
-            margin-bottom: 20px;
+            font-size: 45px;
+            font-weight: bold;
+            color: #c76bff;
+            text-shadow: 0 0 15px #c76bff;
+            margin-bottom: 15px;
         }
 
         .slogan {
-            font-size: 34px;
-            letter-spacing: 4px;
-            color: #fff;
-            text-shadow: 0 0 8px #b44aff;
-            margin-bottom: 16px;
+            font-size: 32px;
+            color: #ffffff;
+            text-shadow: 0 0 10px #c76bff;
+            margin-bottom: 20px;
         }
 
         .intro {
-            max-width: 700px;
-            margin: 0 auto 30px;
-            color: #d8b8ff;
+            color: #e4c9ff;
             font-size: 18px;
-        }
-
-        /* Botões */
-        .btn {
-            display: inline-block;
-            padding: 14px 28px;
-            margin: 10px;
-            border: 2px solid #b44aff;
-            color: #fff;
-            text-decoration: none;
-            border-radius: 8px;
-            transition: all 0.3s ease;
-            box-shadow: 0 0 10px #b44aff;
-        }
-
-        .btn:hover {
-            background-color: #b44aff;
-            box-shadow: 0 0 20px #b44aff, 0 0 40px #7b22c2;
-            transform: translateY(-3px);
-        }
-
-        /* Seções */
-        section {
-            margin: 80px 0;
-        }
-
-        .section-title {
-            font-size: 28px;
-            color: #b44aff;
-            text-shadow: 0 0 8px #b44aff;
             margin-bottom: 30px;
-            text-align: center;
         }
 
-        .cards {
+        .botao {
+            display: inline-block;
+            padding: 15px 30px;
+            margin: 10px;
+            border: 2px solid #c76bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #c76bff;
+        }
+
+        .botao:hover {
+            background-color: #c76bff;
+            box-shadow: 0 0 25px #c76bff;
+        }
+
+        h2 {
+            text-align: center;
+            color: #c76bff;
+            text-shadow: 0 0 8px #c76bff;
+            margin: 60px 0 30px;
+            font-size: 26px;
+        }
+
+        .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 24px;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
         }
 
         .card {
-            background: rgba(30, 10, 50, 0.6);
-            border: 1px solid #7b22c2;
-            border-radius: 14px;
-            padding: 26px;
-            box-shadow: 0 0 12px rgba(180, 74, 255, 0.25);
-            transition: all 0.3s ease;
-        }
-
-        .card:hover {
-            transform: scale(1.04);
-            box-shadow: 0 0 22px rgba(180, 74, 255, 0.5);
+            background-color: rgba(40, 10, 70, 0.6);
+            border: 1px solid #8832c2;
+            border-radius: 15px;
+            padding: 25px;
         }
 
         .card h3 {
-            color: #b44aff;
+            color: #c76bff;
             margin-bottom: 12px;
         }
 
-        /* Discord */
-        .discord-box {
-            background: rgba(88, 101, 242, 0.15);
+        .discord {
+            background-color: rgba(88, 101, 242, 0.2);
             border: 1px solid #5865f2;
-            border-radius: 14px;
+            border-radius: 15px;
             padding: 30px;
             text-align: center;
         }
 
         .nick {
-            font-size: 26px;
+            font-size: 28px;
             font-weight: bold;
-            color: #fff;
-            margin: 16px 0;
+            margin: 15px 0;
         }
 
-        .copy-btn {
-            padding: 10px 22px;
-            background: #5865f2;
+        .copiar {
+            padding: 12px 25px;
+            background-color: #5865f2;
             border: none;
             color: white;
-            border-radius: 6px;
+            border-radius: 8px;
             cursor: pointer;
-            transition: 0.2s;
+            font-size: 16px;
         }
 
-        .copy-btn:hover {
-            box-shadow: 0 0 15px #5865f2;
-        }
-
-        /* Galeria de vídeos */
-        .video-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-        }
-
-        .video-card {
-            background: rgba(20, 5, 35, 0.7);
-            border-radius: 12px;
-            overflow: hidden;
-            border: 1px solid #441470;
-        }
-
-        .video-card img {
-            width: 100%;
-            height: 170px;
-            object-fit: cover;
-        }
-
-        .video-card p {
-            padding: 14px;
-            color: #d8b8ff;
-        }
-
-        /* Responsividade */
         @media (max-width: 600px) {
             .logo { font-size: 32px; }
             .slogan { font-size: 24px; }
@@ -184,20 +127,18 @@
     </style>
 </head>
 <body>
-    <div class="particles"></div>
+    <div class="fundo">
+        <div class="container">
+            <header>
+                <div class="logo">KNxSels</div>
+                <h1 class="slogan">PLAY WITHOUT LIMITS</h1>
+                <p class="intro">Bem-vindo ao universo KNxSels. Games, gameplay e momentos épicos. Entre, acompanhe as novidades e faça parte dessa jornada.</p>
+                <a href="https://twitch.tv/knxsels" target="_blank" class="botao">Assistir na Twitch</a>
+                <a href="#discord" class="botao">Conhecer o Discord</a>
+            </header>
 
-    <div class="container">
-        <header>
-            <div class="logo">KNxSels</div>
-            <h1 class="slogan">PLAY WITHOUT LIMITS</h1>
-            <p class="intro">Bem-vindo ao universo KNxSels. Games, gameplay e momentos épicos. Entre, acompanhe as novidades e faça parte dessa jornada.</p>
-            <a href="https://twitch.tv/knxsels" target="_blank" class="btn">Assistir na Twitch</a>
-            <a href="#discord" class="btn">Conhecer o Discord</a>
-        </header>
-
-        <section>
-            <h2 class="section-title">SOBRE MIM</h2>
-            <div class="cards">
+            <h2>SOBRE MIM</h2>
+            <div class="grid">
                 <div class="card">
                     <h3>GAMEPLAY</h3>
                     <p>Jogos, desafios e partidas para curtir junto com a comunidade.</p>
@@ -211,62 +152,56 @@
                     <p>Uma comunidade feita para quem curte games e diversão.</p>
                 </div>
             </div>
-        </section>
 
-        <section id="discord">
-            <h2 class="section-title">DISCORD</h2>
-            <div class="discord-box">
+            <h2 id="discord">DISCORD</h2>
+            <div class="discord">
                 <p>Meu nick no Discord:</p>
-                <div class="nick" id="nick">_knx7_</div>
-                <button class="copy-btn" onclick="copiarNick()">Copiar Nick</button>
+                <div class="nick" id="meuNick">_knx7_</div>
+                <button class="copiar" onclick="copiar()">Copiar Nick</button>
             </div>
-        </section>
 
-        <section>
-            <h2 class="section-title">REDES SOCIAIS</h2>
-            <div class="cards">
+            <h2>REDES SOCIAIS</h2>
+            <div class="grid">
                 <div class="card">
                     <h3>TWITCH</h3>
                     <p>knxsels</p>
-                    <a href="https://twitch.tv/knxsels" target="_blank" class="btn">Acessar</a>
+                    <a href="https://twitch.tv/knxsels" target="_blank" class="botao">Acessar</a>
                 </div>
                 <div class="card">
                     <h3>YOUTUBE</h3>
                     <p>KNxSels</p>
-                    <a href="#" class="btn">Acessar</a>
+                    <a href="https://www.youtube.com/@knxsels" target="_blank" class="botao">Acessar</a>
                 </div>
                 <div class="card">
                     <h3>DISCORD</h3>
                     <p>_knx7_</p>
-                    <a href="#discord" class="btn">Ver</a>
+                    <a href="#discord" class="botao">Ver</a>
                 </div>
             </div>
-        </section>
 
-        <section>
-            <h2 class="section-title">GALERIA DE VÍDEOS</h2>
-            <div class="video-grid">
-                <div class="video-card">
-                    <img src="https://i.ytimg.com/vi/default.jpg" alt="Vídeo">
-                    <p>Vídeo em destaque — em breve!</p>
+            <h2>GALERIA DE VÍDEOS</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>🎬 Vídeo em Destaque</h3>
+                    <p>Em breve novidades no canal!</p>
                 </div>
-                <div class="video-card">
-                    <img src="https://i.ytimg.com/vi/default.jpg" alt="Vídeo">
-                    <p>Nova publicação — em breve!</p>
+                <div class="card">
+                    <h3>🎮 Gameplay Épica</h3>
+                    <p>Novas partidas chegando!</p>
                 </div>
-                <div class="video-card">
-                    <img src="https://i.ytimg.com/vi/default.jpg" alt="Vídeo">
-                    <p>Gameplay épica — em breve!</p>
+                <div class="card">
+                    <h3>🔥 Nova Publicação</h3>
+                    <p>Fique ligado!</p>
                 </div>
             </div>
-        </section>
+        </div>
     </div>
 
     <script>
-        function copiarNick() {
-            const nick = document.getElementById('nick').innerText;
-            navigator.clipboard.writeText(nick);
-            alert('Nick copiado: ' + nick);
+        function copiar() {
+            const texto = document.getElementById('meuNick').innerText;
+            navigator.clipboard.writeText(texto);
+            alert('Nick copiado: ' + texto);
         }
     </script>
 </body>
